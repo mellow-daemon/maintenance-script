@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 
 set -u # checks for unused variables
+
 echo "Starting system upgrade..."
 pacman -Syu
+
 if [[ $? ]] then
 	echo "Starting flatpak update..."
 	flatpak update
 fi
+
 if [[ $? ]] then
 	echo "System updated succesfully."
 fi
