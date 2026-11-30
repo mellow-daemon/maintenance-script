@@ -10,3 +10,9 @@ fi
 if [[ $? ]] then
 	echo "System updated succesfully."
 fi
+
+read -p "Do you want to remove orphan packages? " val
+if [[ $val == 'y' ]] then
+	pacman -Rns $(pacman -Qdtq)
+fi
+echo "Orphan packages removed."
