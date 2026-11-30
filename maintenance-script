@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 set -u # checks for unused variables
-echo "Starting system upgrade."
+echo "Starting system upgrade..."
 pacman -Syu
 if [[ $? ]] then
-	echo "Starting flatpak update."
+	echo "Starting flatpak update..."
 	flatpak update
 fi
 if [[ $? ]] then
@@ -14,7 +14,10 @@ fi
 if [[ $(pacman -Qdtq) ]] then 
 	read -p "Do you want to remove orphan packages? " val
 	if [[ $val == 'y' ]] then
+		echo "Removing orphan packages..."
 		pacman -Rns $(pacman -Qdtq)
+		echo "Orphan packages removed."
+	else
+		echo "Aborted removing orphan packages."
 	fi
-	echo "Orphan packages removed."
 fi
