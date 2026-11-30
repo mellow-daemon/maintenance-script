@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+set -u # checks for unused variables
 echo "Starting system upgrade."
 pacman -Syu
 if [[ $? ]] then
