@@ -3,7 +3,15 @@
 set -u # checks for unused variables
 
 echo "Starting system upgrade..."
-pacman -Syu
+if [[ "which yay" ]] then
+	yay -Syu
+else
+	if [[ "which paru" ]] then
+		paru -Syu
+	else
+		pacman -Syu
+	fi
+fi
 
 if [[ $? ]] then
 	echo "Starting flatpak update..."
