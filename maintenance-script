@@ -3,10 +3,10 @@
 set -u # checks for unused variables
 
 echo "Starting system upgrade..."
-if [[ "which yay" ]] then
+if [[ $(pacman -Qs "^yay$") ]] then
 	yay -Syu
 else
-	if [[ "which paru" ]] then
+	if [[ $(pacman -Qs "^paru$") ]] then
 		paru -Syu
 	else
 		pacman -Syu
