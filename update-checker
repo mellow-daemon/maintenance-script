@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -u
+
 pacman -Sqy
 
 count=$(pacman -Qqu | wc -l)
