@@ -13,17 +13,17 @@ else
 	fi
 fi
 
-if [[ $? ]] then
+if (( $? == 0 )) then
 	echo "Starting flatpak update..."
 	flatpak update
 fi
 
-if [[ $? ]] then
+if (( $? == 0 )) then
 	echo "System updated succesfully."
 fi
 
 if [[ $(pacman -Qdtq) ]] then 
-	read -p "Do you want to remove orphan packages? " val
+	read -p "Do you want to remove orphan packages? [y/n] " val
 	if [[ $val == 'y' ]] then
 		echo "Removing orphan packages..."
 		pacman -Rns $(pacman -Qdtq)
