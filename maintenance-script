@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
 
-set -u # checks for unused variables
+set -u
 
 echo "Starting system upgrade..."
-if [[ $(pacman -Qs "^yay$") ]] then
+if [[ $(pacman -Qs "^yay$") ]]; then
 	yay -Syu
 else
-	if [[ $(pacman -Qs "^paru$") ]] then
+	if [[ $(pacman -Qs "^paru$") ]]; then
 		paru -Syu
 	else
 		pacman -Syu
 	fi
 fi
 
-if (( $? == 0 )) then
+if (( $? == 0 )); then
 	echo "Starting flatpak update..."
 	flatpak update
 fi
 
-if (( $? == 0 )) then
+if (( $? == 0 )); then
 	echo "System updated succesfully."
 fi
 
-if [[ $(pacman -Qdtq) ]] then 
+if [[ $(pacman -Qdtq) ]]; then 
 	read -p "Do you want to remove orphan packages? [y/n] " val
-	if [[ $val == 'y' ]] then
+	if [[ $val == 'y' ]]; then
 		echo "Removing orphan packages..."
 		pacman -Rns $(pacman -Qdtq)
 		echo "Orphan packages removed."
