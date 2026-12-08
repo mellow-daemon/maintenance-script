@@ -12,8 +12,8 @@ In the future, it should be an automated maintenance tool for system maintenance
 ## Installation
 To use the script, use the following commands:
 ```bash
-$ curl -o maintenance-script https://raw.githubusercontent.com/mellow-daemon/maintenance-script/refs/heads/main/maintenance-script
-$ chmod +x maintenance-script
+curl -o maintenance-script https://raw.githubusercontent.com/mellow-daemon/maintenance-script/refs/heads/main/maintenance-script
+chmod +x maintenance-script
 ```
 And then run the script:
 
