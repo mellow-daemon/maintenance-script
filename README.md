@@ -18,7 +18,6 @@ chmod +x maintenance-script
 And then run the script:
 
 ```bash
-cd /path/to/script
 sudo ./maintenance-script
 ```
 
