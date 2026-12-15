@@ -4,10 +4,10 @@ set -u
 
 echo "Starting system upgrade..."
 if [[ $(pacman -Qs "^yay$") ]]; then
-	yay -Syu
+	runuser -u $SUDO_USER -- yay -Syu
 else
 	if [[ $(pacman -Qs "^paru$") ]]; then
-		paru -Syu
+		runuser -u $SUDO_USER -- paru -Syu
 	else
 		pacman -Syu
 	fi
@@ -15,7 +15,7 @@ fi
 
 if (( $? == 0 )); then
 	echo "Starting flatpak update..."
-	flatpak update
+	runuser -u $SUDO_USER -- flatpak update
 fi
 
 if (( $? == 0 )); then
